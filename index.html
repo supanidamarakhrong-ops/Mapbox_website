@@ -1,0 +1,171 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapbox GL JS - Thailand Map</title>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* ===== Layer Control Panel ===== */
+        #layer-control {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 999;
+            background: rgba(15, 20, 35, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 16px 18px;
+            min-width: 200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+            color: #e8eaf6;
+        }
+
+        #layer-control h3 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #90caf9;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .layer-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .layer-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #90caf9;
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .layer-item input[type="checkbox"]:checked {
+            background: #90caf9;
+            border-color: #90caf9;
+        }
+
+        .layer-item input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 0px;
+            width: 5px;
+            height: 9px;
+            border: 2px solid #0f1423;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+        }
+
+        .layer-item label {
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+
+        .layer-color-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== Popup styles ===== */
+        .mapboxgl-popup {
+            max-width: 400px;
+        }
+
+        .mapboxgl-popup-content {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            padding: 12px 16px;
+            line-height: 1.5;
+            background: rgba(15, 20, 35, 0.95);
+            color: #e8eaf6;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .mapboxgl-popup-tip {
+            border-top-color: rgba(15, 20, 35, 0.95);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <!-- Layer Control Panel -->
+    <div id="layer-control">
+        <h3>&#x1F5FA; ชั้นข้อมูล</h3>
+
+        <div class="layer-item">
+            <input type="checkbox" id="cb-roads" checked>
+            <label for="cb-roads">
+                <span class="layer-color-dot" style="background:#96F3FA;"></span>
+                เครือข่ายถนน
+            </label>
+        </div>
+
+        <div class="layer-item">
+            <input type="checkbox" id="cb-thailand-fill" checked>
+            <label for="cb-thailand-fill">
+                <span class="layer-color-dot" style="background:#088; opacity:0.7;"></span>
+                พื้นที่ประเทศไทย
+            </label>
+        </div>
+
+        <div class="layer-item">
+            <input type="checkbox" id="cb-thailand-outline" checked>
+            <label for="cb-thailand-outline">
+                <span class="layer-color-dot" style="background:#ff6600;"></span>
+                ขอบประเทศไทย
+            </label>
+        </div>
+    </div>
+    <script type="text/javascript" src="main.js"></script>
+</body>
+
+</html>
